@@ -33,19 +33,19 @@ public class AuthController {
 
             if (!passwordEncoder.matches(authenticationRequest.getPassword(), userDetails.getPassword())) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                        .body(new JwtResponse(null, null, "Invalid email or password"));
+                        .body(new JwtResponse(null, null, "Invalid email or password",null));
             }
 
             final String token = jwtTokenUtil.generateToken(userDetails);
             final String refreshToken = jwtTokenUtil.generateRefreshToken(userDetails);
-            return ResponseEntity.ok(new JwtResponse(token, refreshToken, "Authentication successful"));
+            return ResponseEntity.ok(new JwtResponse(token, refreshToken, "Authentication successful",userService.getUserInfoByEmail(authenticationRequest.getEmail())));
 
         } catch (UsernameNotFoundException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(new JwtResponse(null, null, "Invalid email or password"));
+                    .body(new JwtResponse(null, null, "Invalid email or password",null));
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(new JwtResponse(null, null, "Unexpected error: " + e.getMessage()));
+                    .body(new JwtResponse(null, null, "Unexpected error: " + e.getMessage(),null));
         }
     }
 
@@ -56,9 +56,9 @@ public class AuthController {
         if (jwtTokenUtil.validateToken(refreshRequest.getRefreshToken(), userDetails)) {
             final String newToken = jwtTokenUtil.generateToken(userDetails);
             final String newRefreshToken = jwtTokenUtil.generateRefreshToken(userDetails);
-            return ResponseEntity.ok(new JwtResponse(newToken, newRefreshToken, "Authentication successful"));
+            return ResponseEntity.ok(new JwtResponse(newToken, newRefreshToken, "Authentication successful",userService.getUserInfoByEmail(email)));
         } else {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new JwtResponse(null, null, "Invalid refresh token"));
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(new JwtResponse(null, null, "Invalid refresh token",null));
         }
     }
 }

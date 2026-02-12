@@ -1,6 +1,7 @@
 package com.knee_rehab.authenticationms.services.impl;
 
 import com.knee_rehab.authenticationms.dto.UserDTO;
+import com.knee_rehab.authenticationms.dto.UserInfoDTO;
 import com.knee_rehab.authenticationms.rest.UserServiceClient;
 import com.knee_rehab.authenticationms.services.IUserService;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,7 @@ public class UserService implements IUserService, UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         var response = userServiceClient.findUserByEmail(email);
+        System.out.println("Informacion" + response);
         var userMs = response != null ? response.getData() : null;
 
         System.out.println(response);
@@ -59,4 +61,17 @@ public class UserService implements IUserService, UserDetailsService {
         // OJO: si userMs.getPassword() viene en texto plano, esto fallará con BCrypt.
         return passwordEncoder.matches(password, userMs.getPassword());
     }
+
+    public UserInfoDTO getUserInfoByEmail(String email) {
+        var response = userServiceClient.findUserByEmail(email);
+        var userMs = response != null ? response.getData():null;
+        if (userMs == null ) return null;
+
+        var roleName = (userMs.getRol() != null && userMs.getRol().getName() != null)
+                ? userMs.getRol().getName() : "not found";
+
+        var fullName = userMs.getName() + " " + userMs.getLastName();
+        return new UserInfoDTO(fullName,userMs.getEmail(), roleName);
+    }
+
 }

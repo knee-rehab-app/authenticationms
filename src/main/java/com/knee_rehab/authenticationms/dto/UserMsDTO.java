@@ -37,9 +37,5 @@ public class UserMsDTO {
         private UUID id;
         @JsonProperty("name")
         private String name;
-        @JsonProperty("description")
-        private String description;
-        @JsonProperty("enabled")
-        private boolean enabled;
     }
 }
