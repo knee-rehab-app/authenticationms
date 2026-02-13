@@ -1,18 +1,14 @@
 package com.knee_rehab.authenticationms.services.impl;
 
-import com.knee_rehab.authenticationms.dto.UserDTO;
 import com.knee_rehab.authenticationms.dto.UserInfoDTO;
 import com.knee_rehab.authenticationms.rest.UserServiceClient;
 import com.knee_rehab.authenticationms.services.IUserService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
